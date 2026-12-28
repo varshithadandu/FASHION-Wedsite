@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wishlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center;">❤️ My Wishlist</h2>
+
+<div class="login-box">
+  <div id="wishlistItems"></div>
+</div>
+
+<script>
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+let box = document.getElementById("wishlistItems");
+
+if (wishlist.length === 0) {
+  box.innerHTML = "<p>Your wishlist is empty</p>";
+}
+
+wishlist.forEach((item, index) => {
+  box.innerHTML += `
+    <div style="display:flex; justify-content:space-between; margin:10px 0;">
+      <span>${item.name} - ₹${item.price}</span>
+
+      <div>
+        <button onclick="moveToCart(${index})">Add to Cart</button>
+        <button onclick="removeWish(${index})">Remove</button>
+      </div>
+    </div>
+  `;
+});
+
+function removeWish(index) {
+  wishlist.splice(index, 1);
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  location.reload();
+}
+
+function moveToCart(index) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ 
+    name: wishlist[index].name, 
+    price: wishlist[index].price, 
+    qty: 1 
+  });
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // remove from wishlist
+  wishlist.splice(index, 1);
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+  window.location.href = "cart.html";
+}
+</script>
+</body>
+</html>

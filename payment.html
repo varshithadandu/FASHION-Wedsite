@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+    <div class="progress-bar">
+        <div class="step completed">Cart</div>
+<div class="step completed">Address</div>
+<div class="step active">Payment</div>
+  <div class="step">Done</div>
+</div>
+
+
+<div class="payment-box">
+  <h2>Payment Details</h2>
+
+  <select id="method" onchange="togglePayment()">
+    <option value="card">Card</option>
+    <option value="upi">UPI</option>
+    <option value="cod">Cash on Delivery</option>
+  </select>
+
+  <!-- CARD -->
+  <div id="cardBox">
+    <input id="card" placeholder="Card Number">
+    <input id="expiry" placeholder="MM/YY">
+    <input id="cvv" placeholder="CVV">
+  </div>
+
+  <!-- UPI -->
+  <div id="upiBox" style="display:none">
+    <input id="upi" placeholder="UPI ID">
+  </div>
+
+  <button onclick="payNow()">Pay & Place Order</button>
+
+  <p class="secure">🔒 100% Secure Payment</p>
+</div>
+
+<script>
+function togglePayment() {
+  let m = method.value;
+  cardBox.style.display = m === "card" ? "block" : "none";
+  upiBox.style.display = m === "upi" ? "block" : "none";
+}
+
+function payNow() {
+  let m = method.value;
+
+  if (m === "card" && (!card.value || !expiry.value || !cvv.value)) {
+    alert("Please fill card details");
+    return;
+  }
+
+  if (m === "upi" && !upi.value) {
+    alert("Enter UPI ID");
+    return;
+  }
+
+  alert("Payment Successful 🎉");
+  window.location.href = "order.html";
+}
+</script>
+
+</body>
+</html>
+

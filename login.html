@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login | FASHION</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #cd3581, #24a5d4);
+      font-family: Arial, sans-serif;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      width: 380px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+     display: flex;
+     flex-direction: column;   /* 👈 vertical layout */
+     align-items: center;
+}
+    .login-box h2 {
+      color: #cd3581;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 14px;
+      background: #24a5d4;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background: #cd3581;
+    }
+  </style>
+    </head>
+   <body class="login-body">
+   <h2>Login</h2>
+   <br>
+   <input id="user" placeholder="Username">
+   </br>
+   <br>
+   <input id="pass" type="password" placeholder="Password">
+  </br>
+  <button onclick="login()">Login</button>
+
+<script>
+function login() {
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  let su = localStorage.getItem("U");
+  let sp = localStorage.getItem("P");
+
+  if (u === su && p === sp) {
+    localStorage.setItem("isLoggedIn", "true");
+    alert("Login OK");
+    window.location.href = "index.html";
+  } else {
+    alert("Wrong details");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delivery Address</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="progress-bar">
+  <div class="step completed">Cart</div>
+  <div class="step active">Address</div>
+  <div class="step">Payment</div>
+  <div class="step">Done</div>
+</div>
+
+<div class="address-box">
+  <h2>Delivery Address</h2>
+
+  <input id="name" placeholder="Full Name">
+  <input id="phone" placeholder="Phone Number">
+  <input id="house" placeholder="House No / Building">
+  <input id="street" placeholder="Street / Area">
+  <input id="city" placeholder="City">
+  <input id="state" placeholder="State">
+  <input id="pincode" placeholder="Pincode">
+
+  <textarea id="addr" placeholder="Full Address"></textarea>
+
+  <button onclick="saveAddress()">Next</button>
+</div>
+
+<script>
+function saveAddress() {
+  // 🔴 GET ELEMENTS SAFELY
+  let nameEl = document.getElementById("name");
+  let phoneEl = document.getElementById("phone");
+  let houseEl = document.getElementById("house");
+  let streetEl = document.getElementById("street");
+  let cityEl = document.getElementById("city");
+  let stateEl = document.getElementById("state");
+  let pinEl = document.getElementById("pincode");
+  let addrEl = document.getElementById("addr");
+
+  if (
+    !nameEl.value || !phoneEl.value || !houseEl.value ||
+    !cityEl.value || !stateEl.value || !pinEl.value
+  ) {
+    alert("Please fill all required fields ⚠️");
+    return;
+  }
+
+  let address = {
+    name: nameEl.value,
+    phone: phoneEl.value,
+    house: houseEl.value,
+    street: streetEl.value,
+    city: cityEl.value,
+    state: stateEl.value,
+    pincode: pinEl.value,
+    addr: addrEl.value
+  };
+
+  localStorage.setItem("address", JSON.stringify(address));
+
+  // ✅ REDIRECT
+  window.location.href = "payment.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Confirmed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+    <div class="progress-bar">
+        <div class="step completed">Cart</div>
+<div class="step completed">Address</div>
+<div class="step completed">Payment</div>
+<div class="step active">Done</div>
+</div>
+
+
+<div class="order-box">
+  <h2>Order Placed Successfully 🎉</h2>
+
+  <h3>Order Summary</h3>
+
+  <div id="items"></div>
+
+  <h3>Delivery Address</h3>
+  <p id="addr"></p>
+
+  <h3>Total Amount</h3>
+  <p id="total"></p>
+
+  <a href="index.html" class="hero-btn">Continue Shopping</a>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let address = JSON.parse(localStorage.getItem("address"));
+
+let itemsDiv = document.getElementById("items");
+let total = 0;
+
+cart.forEach(i => {
+  itemsDiv.innerHTML += `<p>${i.name} × ${i.qty || 1} — ₹${i.price}</p>`;
+  total += i.price * (i.qty || 1);
+});
+
+document.getElementById("total").innerText = "₹" + total;
+
+if (address) {
+  document.getElementById("addr").innerHTML =
+    `${address.name}<br>
+     ${address.house}, ${address.street}<br>
+     ${address.city}, ${address.state} - ${address.pincode}<br>
+     📞 ${address.phone}`;
+}
+
+
+// SAVE ORDER & CLEAR CART
+localStorage.setItem("orders", JSON.stringify(cart));
+localStorage.removeItem("cart");
+</script>
+<button onclick="logout()">Logout</button>
+
+<script>
+function logout() {
+  localStorage.clear();
+  alert("Logged out");
+}
+</script>
+</body>
+</html>

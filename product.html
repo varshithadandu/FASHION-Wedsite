@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product | FASHION</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div style="display:flex; gap:40px; padding:40px;">
+  
+  <img id="pImage" src="" style="width:300px;">
+
+  <div>
+    <h2 id="pName"></h2>
+    <h3 id="pPrice"></h3>
+
+    <p>Select Size:</p>
+    <button>S</button>
+    <button>M</button>
+    <button>L</button>
+
+    <br><br>
+    <button onclick="addProductToCart()">Add to Cart</button>
+  </div>
+
+</div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let name = params.get("name");
+let price = params.get("price");
+let img = params.get("img");
+
+document.getElementById("pName").innerText = name;
+document.getElementById("pPrice").innerText = "₹" + price;
+document.getElementById("pImage").src = img;
+
+function addProductToCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name, price: Number(price), qty: 1 });
+  localStorage.setItem("cart", JSON.stringify(cart));
+  window.location.href = "cart.html";
+}
+</script>
+
+</body>
+</html>
